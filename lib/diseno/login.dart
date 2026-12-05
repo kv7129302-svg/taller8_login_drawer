@@ -1,54 +1,57 @@
 
-import 'package:flutter/material.dart'; // Importa los componentes visuales de Flutter.
-import 'aplicacion.dart'; // Importa la pantalla principal de la aplicación.
+import 'package:flutter/material.dart'; // Importa los componentes visuales.
+import 'aplicacion.dart'; // Importa la pantalla principal.
 
-// Define el color verde claro de la aplicación.
-const Color verdeClaro = Color(0xFF8BCB9B);
+// Define el color verde claro.
+const Color verdeClaro = Color(0xFFB7E4C7);
 
-// Define un verde más oscuro para los botones.
+// Define el color verde oscuro.
 const Color verdeOscuro = Color(0xFF267448);
 
 // Crea la pantalla de inicio de sesión.
 class Login extends StatefulWidget {
-  // Constructor de la pantalla Login.
+  // Constructor de la pantalla.
   const Login({super.key});
 
-  // Crea el estado de la pantalla.
+  // Crea el estado de Login.
   @override
   State<Login> createState() => _LoginState();
 } // Finaliza Login.
 
-// Define el estado de la pantalla de inicio de sesión.
+// Define el estado de la pantalla.
 class _LoginState extends State<Login> {
-  // Controlador para leer el nombre de usuario.
+  // Controlador del campo usuario.
   final TextEditingController ctrlUsuario = TextEditingController();
 
-  // Controlador para leer la contraseña.
+  // Controlador del campo contraseña.
   final TextEditingController ctrlContrasena = TextEditingController();
 
-  // Función que valida los datos del usuario.
+  // Valida los datos ingresados.
   void ingresar() {
-    // Comprueba si el usuario y la contraseña son correctos.
+    // Comprueba si los datos son correctos.
     if (ctrlUsuario.text.trim() == 'usuario' &&
         ctrlContrasena.text == '1234') {
-      // Navega a la pantalla principal cuando los datos son correctos.
+      // Abre la pantalla principal y envía el nombre del usuario.
       Navigator.push(
         // Utiliza el contexto actual.
         context,
-        // Crea la ruta hacia la pantalla Aplicación.
+        // Crea la ruta hacia Aplicación.
         MaterialPageRoute(
-          // Construye la pantalla de destino.
-          builder: (context) => const Aplicacion(),
+          // Construye la pantalla y envía el usuario.
+          builder: (context) => Aplicacion(
+            // Envía el nombre escrito en el Login.
+            usuario: ctrlUsuario.text.trim(),
+          ), // Finaliza Aplicacion.
         ), // Finaliza MaterialPageRoute.
       ); // Finaliza Navigator.push.
     } else {
-      // Muestra un mensaje cuando los datos son incorrectos.
+      // Muestra un mensaje si los datos son incorrectos.
       ScaffoldMessenger.of(context).showSnackBar(
         // Configura el mensaje de error.
         const SnackBar(
-          // Escribe el aviso para el usuario.
+          // Escribe el aviso.
           content: Text('Usuario o contraseña incorrectos.'),
-          // Establece el fondo del mensaje.
+          // Establece el color del mensaje.
           backgroundColor: Colors.red,
         ), // Finaliza SnackBar.
       ); // Finaliza ScaffoldMessenger.
@@ -61,7 +64,7 @@ class _LoginState extends State<Login> {
     // Libera el controlador del usuario.
     ctrlUsuario.dispose();
 
-    // Libera el controlador de la contraseña.
+    // Libera el controlador de contraseña.
     ctrlContrasena.dispose();
 
     // Ejecuta la limpieza del estado.
@@ -71,86 +74,76 @@ class _LoginState extends State<Login> {
   // Construye la interfaz del Login.
   @override
   Widget build(BuildContext context) {
-    // Retorna la estructura visual de la pantalla.
+    // Retorna la estructura visual.
     return Scaffold(
       // Establece el fondo blanco.
       backgroundColor: Colors.white,
 
       // Crea la barra superior.
       appBar: AppBar(
-        // Muestra el título Login.
+        // Muestra el título.
         title: const Text('Login'),
-
-        // Establece el fondo verde claro.
+        // Establece el verde claro.
         backgroundColor: verdeClaro,
-
-        // Coloca el título en color oscuro.
+        // Define el color del título.
         foregroundColor: Colors.black87,
-
-        // Evita la sombra de la barra.
+        // Elimina la sombra.
         elevation: 0,
       ), // Finaliza AppBar.
 
-      // Centra el formulario en la pantalla.
+      // Centra el formulario.
       body: Center(
-        // Permite desplazar el contenido si es necesario.
+        // Permite desplazarse si falta espacio.
         child: SingleChildScrollView(
-          // Agrega espacio alrededor del formulario.
+          // Agrega espacio alrededor.
           padding: const EdgeInsets.all(25),
-
-          // Organiza los controles verticalmente.
+          // Organiza los elementos verticalmente.
           child: Column(
-            // Centra los controles horizontalmente.
+            // Estira los elementos horizontalmente.
             crossAxisAlignment: CrossAxisAlignment.stretch,
-
-            // Define los elementos del formulario.
+            // Define los controles del formulario.
             children: [
-              // Campo para ingresar el usuario.
+              // Campo para escribir el usuario.
               TextField(
-                // Conecta el campo con su controlador.
+                // Conecta el controlador.
                 controller: ctrlUsuario,
-
-                // Configura la apariencia del campo.
+                // Configura el campo.
                 decoration: InputDecoration(
-                  // Muestra la sugerencia Usuario.
+                  // Muestra una sugerencia.
                   hintText: 'Usuario',
-
-                  // Agrega un borde redondeado.
+                  // Configura el borde.
                   border: OutlineInputBorder(
-                    // Define las esquinas redondeadas.
+                    // Redondea las esquinas.
                     borderRadius: BorderRadius.circular(8),
                   ), // Finaliza OutlineInputBorder.
-                  // Establece un fondo gris muy claro.
+                  // Activa el fondo.
                   filled: true,
-                  // Define el color del fondo.
+                  // Establece el fondo gris claro.
                   fillColor: const Color(0xFFF7FAF7),
                 ), // Finaliza InputDecoration.
               ), // Finaliza TextField.
 
-              // Agrega espacio entre los campos.
+              // Agrega espacio entre campos.
               const SizedBox(height: 16),
 
-              // Campo para ingresar la contraseña.
+              // Campo para escribir la contraseña.
               TextField(
-                // Conecta el campo con su controlador.
+                // Conecta el controlador.
                 controller: ctrlContrasena,
-
-                // Oculta los caracteres de la contraseña.
+                // Oculta los caracteres.
                 obscureText: true,
-
-                // Configura la apariencia del campo.
+                // Configura el campo.
                 decoration: InputDecoration(
                   // Muestra una sugerencia.
                   hintText: 'Contraseña',
-
-                  // Agrega un borde redondeado.
+                  // Configura el borde.
                   border: OutlineInputBorder(
-                    // Define las esquinas redondeadas.
+                    // Redondea las esquinas.
                     borderRadius: BorderRadius.circular(8),
                   ), // Finaliza OutlineInputBorder.
-                  // Establece un fondo gris muy claro.
+                  // Activa el fondo.
                   filled: true,
-                  // Define el color del fondo.
+                  // Establece el fondo gris claro.
                   fillColor: const Color(0xFFF7FAF7),
                 ), // Finaliza InputDecoration.
               ), // Finaliza TextField.
@@ -158,34 +151,28 @@ class _LoginState extends State<Login> {
               // Agrega espacio antes del botón.
               const SizedBox(height: 25),
 
-              // Crea el botón para ingresar.
+              // Crea el botón Ingresar.
               ElevatedButton(
-                // Ejecuta la validación al presionar el botón.
+                // Ejecuta la función de validación.
                 onPressed: ingresar,
-
-                // Configura el diseño del botón.
+                // Configura el aspecto del botón.
                 style: ElevatedButton.styleFrom(
                   // Establece el fondo verde oscuro.
                   backgroundColor: verdeOscuro,
-
                   // Establece el texto blanco.
                   foregroundColor: Colors.white,
-
-                  // Define la altura del botón.
+                  // Define la altura.
                   minimumSize: const Size(double.infinity, 48),
-
-                  // Redondea las esquinas.
+                  // Configura los bordes.
                   shape: RoundedRectangleBorder(
-                    // Define el radio de los bordes.
+                    // Redondea las esquinas.
                     borderRadius: BorderRadius.circular(8),
                   ), // Finaliza RoundedRectangleBorder.
                 ), // Finaliza ButtonStyle.
-
-                // Escribe el texto del botón.
+                // Define el texto del botón.
                 child: const Text(
-                  // Nombre del botón.
-                  'Ingresar',
-
+                  // Escribe el nombre del botón.
+                  'INGRESAR',
                   // Coloca el texto en negrita.
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ), // Finaliza Text.

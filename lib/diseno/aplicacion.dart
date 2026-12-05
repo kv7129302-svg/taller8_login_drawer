@@ -1,108 +1,93 @@
 
-import 'package:flutter/material.dart'; // Importa los componentes visuales de Flutter.
+import 'package:flutter/material.dart'; // Importa los componentes visuales.
+import 'inicio.dart'; // Importa la pantalla Inicio.
+import 'perfil.dart'; // Importa la pantalla Perfil.
 
-// Define el color verde claro de la aplicación.
-const Color verdeMenu = Color(0xFF8BCB9B);
+// Define el color verde claro.
+const Color verdeMenu = Color(0xFFB7E4C7);
 
-// Define el color verde oscuro para los textos y botones.
+// Define el color verde oscuro.
 const Color verdeMenuOscuro = Color(0xFF267448);
 
 // Crea la pantalla principal de la aplicación.
 class Aplicacion extends StatelessWidget {
-  // Constructor de la pantalla principal.
-  const Aplicacion({super.key});
+  // Guarda el nombre recibido desde Login.
+  final String usuario;
 
-  // Construye la interfaz de la aplicación.
+  // Constructor que recibe el nombre del usuario.
+  const Aplicacion({super.key, required this.usuario});
+
+  // Construye la interfaz principal.
   @override
   Widget build(BuildContext context) {
-    // Retorna la estructura principal de la pantalla.
+    // Retorna la estructura visual.
     return Scaffold(
       // Establece el fondo blanco.
       backgroundColor: Colors.white,
 
-      // Crea la barra superior de la aplicación.
+      // Crea la barra superior.
       appBar: AppBar(
-        // Muestra el título de la aplicación.
+        // Muestra el título.
         title: const Text('Aplicación'),
-
-        // Establece el fondo verde claro.
+        // Establece el verde claro.
         backgroundColor: verdeMenu,
-
-        // Establece el color de los elementos de la barra.
+        // Define el color de los elementos.
         foregroundColor: Colors.black87,
-
-        // Elimina la sombra de la barra superior.
+        // Elimina la sombra.
         elevation: 0,
       ), // Finaliza AppBar.
 
-      // Crea el menú lateral desplegable.
+      // Crea el menú lateral.
       drawer: Drawer(
-        // Establece el fondo blanco del menú.
+        // Establece el fondo blanco.
         backgroundColor: Colors.white,
-
-        // Organiza los elementos del menú verticalmente.
+        // Organiza las opciones verticalmente.
         child: ListView(
-          // Elimina el espacio superior predeterminado.
+          // Elimina el espacio superior.
           padding: EdgeInsets.zero,
-
-          // Define los elementos del menú lateral.
+          // Define las opciones.
           children: [
             // Crea el encabezado del menú.
             DrawerHeader(
-              // Configura el fondo del encabezado.
-              decoration: const BoxDecoration(
-                // Establece el color verde claro.
-                color: verdeMenu,
-              ), // Finaliza BoxDecoration.
-
-              // Organiza el contenido del encabezado.
+              // Establece el fondo verde claro.
+              decoration: const BoxDecoration(color: verdeMenu),
+              // Organiza los elementos del encabezado.
               child: Column(
-                // Alinea los elementos a la izquierda.
+                // Alinea el contenido a la izquierda.
                 crossAxisAlignment: CrossAxisAlignment.start,
-
-                // Distribuye los elementos verticalmente.
+                // Centra el contenido verticalmente.
                 mainAxisAlignment: MainAxisAlignment.center,
-
-                // Define los elementos del encabezado.
+                // Define los elementos.
                 children: [
-                  // Muestra un círculo como imagen de usuario.
+                  // Muestra el ícono del usuario.
                   const CircleAvatar(
-                    // Define el color del círculo.
+                    // Establece el fondo blanco.
                     backgroundColor: Colors.white,
-
-                    // Define el tamaño del círculo.
+                    // Define el tamaño.
                     radius: 24,
-
                     // Muestra el ícono de persona.
                     child: Icon(
-                      // Selecciona el ícono de usuario.
+                      // Selecciona el ícono.
                       Icons.person,
-
-                      // Establece el color verde.
+                      // Establece el color verde oscuro.
                       color: verdeMenuOscuro,
-
-                      // Define el tamaño del ícono.
-                      size: 30,
                     ), // Finaliza Icon.
                   ), // Finaliza CircleAvatar.
 
-                  // Agrega espacio debajo del ícono.
+                  // Agrega espacio.
                   const SizedBox(height: 10),
 
                   // Muestra el nombre del usuario.
-                  const Text(
-                    // Escribe el nombre del usuario.
-                    'Usuario',
-
-                    // Configura el estilo del texto.
-                    style: TextStyle(
-                      // Establece el color del texto.
+                  Text(
+                    // Presenta el nombre recibido.
+                    usuario,
+                    // Configura el estilo.
+                    style: const TextStyle(
+                      // Establece el color.
                       color: Colors.black87,
-
                       // Coloca el texto en negrita.
                       fontWeight: FontWeight.bold,
-
-                      // Define el tamaño de letra.
+                      // Define el tamaño.
                       fontSize: 16,
                     ), // Finaliza TextStyle.
                   ), // Finaliza Text.
@@ -112,52 +97,57 @@ class Aplicacion extends StatelessWidget {
 
             // Crea la opción Inicio.
             ListTile(
-              // Muestra el ícono de inicio.
+              // Muestra el ícono de casa.
               leading: const Icon(
-                // Selecciona el ícono de casa.
+                // Selecciona el ícono.
                 Icons.home_outlined,
-
-                // Establece el color verde oscuro.
+                // Establece el color verde.
                 color: verdeMenuOscuro,
               ), // Finaliza Icon.
-
-              // Define el nombre de la opción.
+              // Muestra el nombre de la opción.
               title: const Text('Inicio'),
-
-              // Define la acción de la opción.
+              // Ejecuta la navegación.
               onTap: () {
                 // Cierra el menú lateral.
                 Navigator.pop(context);
+                // Abre la pantalla Inicio.
+                Navigator.push(
+                  // Utiliza el contexto actual.
+                  context,
+                  // Crea la ruta de navegación.
+                  MaterialPageRoute(
+                    // Construye la pantalla Inicio.
+                    builder: (context) => const InicioScreen(),
+                  ), // Finaliza MaterialPageRoute.
+                ); // Finaliza Navigator.push.
               }, // Finaliza onTap.
             ), // Finaliza ListTile.
 
             // Crea la opción Perfil.
             ListTile(
-              // Muestra el ícono de perfil.
+              // Muestra el ícono de usuario.
               leading: const Icon(
-                // Selecciona el ícono de persona.
+                // Selecciona el ícono.
                 Icons.person_outline,
-
-                // Establece el color verde oscuro.
+                // Establece el color verde.
                 color: verdeMenuOscuro,
               ), // Finaliza Icon.
-
-              // Define el nombre de la opción.
+              // Muestra el nombre de la opción.
               title: const Text('Perfil'),
-
-              // Define la acción de la opción.
+              // Ejecuta la navegación.
               onTap: () {
                 // Cierra el menú lateral.
                 Navigator.pop(context);
-
-                // Muestra un mensaje informativo.
-                ScaffoldMessenger.of(context).showSnackBar(
-                  // Construye el mensaje emergente.
-                  const SnackBar(
-                    // Define el contenido del mensaje.
-                    content: Text('Opción Perfil seleccionada.'),
-                  ), // Finaliza SnackBar.
-                ); // Finaliza ScaffoldMessenger.
+                // Abre la pantalla Perfil.
+                Navigator.push(
+                  // Utiliza el contexto actual.
+                  context,
+                  // Crea la ruta de navegación.
+                  MaterialPageRoute(
+                    // Envía el nombre del usuario a Perfil.
+                    builder: (context) => PerfilScreen(usuario: usuario),
+                  ), // Finaliza MaterialPageRoute.
+                ); // Finaliza Navigator.push.
               }, // Finaliza onTap.
             ), // Finaliza ListTile.
 
@@ -165,27 +155,22 @@ class Aplicacion extends StatelessWidget {
             ListTile(
               // Muestra el ícono de configuración.
               leading: const Icon(
-                // Selecciona el ícono de ajustes.
+                // Selecciona el ícono.
                 Icons.settings_outlined,
-
-                // Establece el color verde oscuro.
+                // Establece el color verde.
                 color: verdeMenuOscuro,
               ), // Finaliza Icon.
-
-              // Define el nombre de la opción.
+              // Muestra el nombre de la opción.
               title: const Text('Configuración'),
-
-              // Define la acción de la opción.
+              // Ejecuta la acción.
               onTap: () {
                 // Cierra el menú lateral.
                 Navigator.pop(context);
-
-                // Muestra un mensaje informativo.
+                // Muestra un mensaje.
                 ScaffoldMessenger.of(context).showSnackBar(
-                  // Construye el mensaje emergente.
+                  // Define el mensaje informativo.
                   const SnackBar(
-                    // Define el contenido del mensaje.
-                    content: Text('Opción Configuración seleccionada.'),
+                    content: Text('Configuración seleccionada.'),
                   ), // Finaliza SnackBar.
                 ); // Finaliza ScaffoldMessenger.
               }, // Finaliza onTap.
@@ -193,21 +178,18 @@ class Aplicacion extends StatelessWidget {
 
             // Crea la opción Cerrar sesión.
             ListTile(
-              // Muestra el ícono para cerrar sesión.
+              // Muestra el ícono de salida.
               leading: const Icon(
-                // Selecciona el ícono de salida.
+                // Selecciona el ícono.
                 Icons.logout,
-
-                // Establece el color verde oscuro.
+                // Establece el color verde.
                 color: verdeMenuOscuro,
               ), // Finaliza Icon.
-
-              // Define el nombre de la opción.
+              // Muestra el nombre de la opción.
               title: const Text('Cerrar sesión'),
-
-              // Define la acción de la opción.
+              // Ejecuta el cierre de sesión.
               onTap: () {
-                // Regresa a la primera pantalla de navegación.
+                // Regresa a la pantalla inicial.
                 Navigator.of(context).popUntil((route) => route.isFirst);
               }, // Finaliza onTap.
             ), // Finaliza ListTile.
@@ -215,23 +197,20 @@ class Aplicacion extends StatelessWidget {
         ), // Finaliza ListView.
       ), // Finaliza Drawer.
 
-      // Define el contenido principal de la aplicación.
+      // Define el contenido principal.
       body: Center(
-        // Organiza el ícono y el mensaje verticalmente.
+        // Organiza el contenido verticalmente.
         child: Column(
           // Centra los elementos verticalmente.
           mainAxisAlignment: MainAxisAlignment.center,
-
-          // Define los elementos del contenido.
+          // Define los elementos centrales.
           children: [
-            // Muestra un ícono representativo de la aplicación.
+            // Muestra el ícono de la aplicación.
             const Icon(
-              // Selecciona el ícono de aplicación.
+              // Selecciona el ícono de tablero.
               Icons.dashboard_outlined,
-
-              // Define el tamaño del ícono.
+              // Define el tamaño.
               size: 55,
-
               // Establece el color verde oscuro.
               color: verdeMenuOscuro,
             ), // Finaliza Icon.
@@ -241,15 +220,13 @@ class Aplicacion extends StatelessWidget {
 
             // Muestra el mensaje de bienvenida.
             const Text(
-              // Escribe el mensaje solicitado.
-              'Bienvenido a la aplicación',
-
-              // Configura el estilo del mensaje.
+              // Escribe el mensaje.
+              'Bienvenido, usuario',
+              // Configura el estilo.
               style: TextStyle(
-                // Define el tamaño de letra.
+                // Define el tamaño.
                 fontSize: 17,
-
-                // Establece el color del texto.
+                // Establece el color.
                 color: Colors.black87,
               ), // Finaliza TextStyle.
             ), // Finaliza Text.
